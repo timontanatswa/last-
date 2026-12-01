@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Front Page Editor Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./portal.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="badge" id="modeBadge">PORTAL</span>
+    <h1>Front Page Studio</h1>
+  </div>
+  <div class="actions">
+    <span id="saveState" class="status">Connecting...</span>
+    <button type="button" id="copyFrontBtn" class="btn btn-ghost">Copy Front Link</button>
+    <a href="../../" id="openFrontLink" target="_blank" rel="noopener" class="btn btn-ghost">Open Front Page ↗</a>
+    <button type="button" id="copyPortalBtn" class="btn btn-sun">Copy Portal Link</button>
+    <button type="button" id="regenBtn" class="btn btn-danger-outline" hidden title="Generate a new local portal URL">New Link</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="panel editor-panel">
+    <div class="card gh-card" id="ghCard" hidden>
+      <div class="card-head">
+        <h2>GitHub Repository Connection</h2>
+        <button type="button" id="ghClearBtn" class="btn btn-small btn-ghost">Forget Token</button>
+      </div>
+      <p class="gh-help">
+        Because GitHub Pages is static, edits and uploaded images are committed directly to your repo’s
+        <code>src/data.json</code> and <code>src/images/</code>. Create a fine-grained GitHub token with
+        <strong>Contents: Read &amp; write</strong> for this repository only (stored locally in your browser).
+      </p>
+      <form id="ghForm" class="gh-grid">
+        <label>
+          <span>GitHub Owner</span>
+          <input type="text" id="ghOwner" placeholder="username" required>
+        </label>
+        <label>
+          <span>Repository</span>
+          <input type="text" id="ghRepo" placeholder="repo-name" required>
+        </label>
+        <label>
+          <span>Branch</span>
+          <input type="text" id="ghBranch" value="main" required>
+        </label>
+        <label>
+          <span>Personal Access Token</span>
+          <input type="password" id="ghToken" placeholder="github_pat_..." autocomplete="off" required>
+        </label>
+        <div class="gh-actions">
+          <button type="submit" class="btn btn-primary btn-small">Connect &amp; Load</button>
+          <span id="ghConnMsg" class="gh-msg"></span>
+        </div>
+      </form>
+    </div>
+
+    <form id="editorForm">
+      <div class="card">
+        <h2>Front Page Details</h2>
+        <div class="grid-2">
+          <label>
+            <span>Recipient Name</span>
+            <input type="text" id="name" maxlength="30" required>
+          </label>
+          <label>
+            <span>Exam Name</span>
+            <input type="text" id="exam" maxlength="40" required>
+          </label>
+          <label>
+            <span>When</span>
+            <input type="text" id="when" maxlength="30" required>
+          </label>
+          <label>
+            <span>Theme</span>
+            <select id="theme">
+              <option value="auto">Auto (System)</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </label>
+          <label>
+            <span>Headline Top</span>
+            <input type="text" id="headlineTop" maxlength="16" required>
+          </label>
+          <label>
+            <span>Headline Bottom</span>
+            <input type="text" id="headlineBottom" maxlength="16" required>
+          </label>
+        </div>
+        <label class="full">
+          <span>Button Label</span>
+          <input type="text" id="buttonText" maxlength="40" required>
+        </label>
+      </div>
+
+      <div class="card">
+        <h2>Letter &amp; Book Modal</h2>
+        <div class="grid-2">
+          <label>
+            <span>Book Front Cover</span>
+            <textarea id="coverText" rows="2" maxlength="40"></textarea>
+          </label>
+          <label>
+            <span>Inside Left Bold Lead</span>
+            <input type="text" id="backLead" maxlength="20">
+          </label>
+        </div>
+        <label class="full">
+          <span>Inside Left Note</span>
+          <textarea id="backText" rows="3" maxlength="160"></textarea>
+        </label>
+        <label class="full">
+          <span>Letter Paragraphs <small>(separate paragraphs with a blank line; supports <code>{name}</code>, <code>{exam}</code>, <code>{when}</code>)</small></span>
+          <textarea id="letterBody" rows="7"></textarea>
+        </label>
+        <label class="full">
+          <span>Signature</span>
+          <input type="text" id="signature" maxlength="60">
+        </label>
+      </div>
+
+      <div class="save-bar">
+        <button type="button" id="resetBtn" class="btn btn-ghost">Reset Defaults</button>
+        <button type="submit" id="saveBtn" class="btn btn-primary">Save Front Page</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel media-panel">
+    <div class="card">
+      <div class="card-head">
+        <h2>Portrait &amp; <code>src/images</code> Storage</h2>
+        <button type="button" id="clearPhotoBtn" class="btn btn-small btn-ghost">Use Initial Only</button>
+      </div>
+
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+        <div class="dz-inner">
+          <strong>Click or drop an image to upload</strong>
+          <span>Saved directly into <code>src/images/</code> (PNG, JPG, WEBP, GIF &middot; max 5 MB)</span>
+        </div>
+      </label>
+
+      <div id="uploadMsg" class="upload-msg" hidden></div>
+
+      <div class="gallery-head">
+        <span>Stored Images (<span id="imageCount">0</span>)</span>
+        <span class="hint">Click to select for front page</span>
+      </div>
+      <div id="gallery" class="gallery"></div>
+    </div>
+
+    <div class="card preview-card">
+      <div class="card-head">
+        <h2>Live Front Page Preview</h2>
+        <button type="button" id="refreshPreviewBtn" class="btn btn-small btn-ghost">↻ Refresh</button>
+      </div>
+      <div class="preview-frame-wrap">
+        <iframe id="previewFrame" src="../../" title="Front Page Preview"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="./portal.js"></script>
+</body>
+</html>

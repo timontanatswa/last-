@@ -1,0 +1,20 @@
+{
+  "headlineTop": "Good",
+  "headlineBottom": "Luck",
+  "name": "Ellah",
+  "exam": "Exam",
+  "when": "Tomorrow",
+  "buttonText": "Open your letter ♡",
+  "photo": "src/images/whatsapp-image-2026-12-01-at-22--1796158978907.jpg",
+  "coverText": "Good\nLuck!",
+  "backLead": "You’ve",
+  "backText": "got this.\nEvery page you studied\nis on your side.",
+  "letterParagraphs": [
+    "Hey {name},",
+    "All those late nights, messy notes and ? They’re already inside your head. Your {exam} is just the moment they show up.",
+    "Breathe in. Read each question slowly. Start with what you know, and the rest will follow.",
+    "One paper can’t measure you, but I know you’ll do great anyway. I’m proud of you already."
+  ],
+  "signature": "Go get it! ♡ Your biggest fan",
+  "theme": "auto"
+}

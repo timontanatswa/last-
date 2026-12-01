@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Good Luck on Your Exam</title>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Caveat:wght@500;700&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bunting" id="bunting" aria-hidden="true"></div>
+<main id="app" class="is-loading">
+  <section class="hero">
+    <h1 id="headline" aria-label="Good Luck">
+      <span class="w" id="wTop" data-d="0">Good</span>
+      <span class="w w2" id="wBottom" data-d="350">Luck<svg class="cap" viewBox="0 0 100 80" aria-hidden="true"><path d="M25 42v20q25 16 50 0V42L50 54z" fill="#5fd4b0" stroke="#1d1a3b" stroke-width="5" stroke-linejoin="round"/><path d="M50 4 98 27 50 50 2 27z" fill="#fff" stroke="#1d1a3b" stroke-width="5" stroke-linejoin="round"/><path d="M90 31v28" stroke="#1d1a3b" stroke-width="5" stroke-linecap="round"/></svg></span>
+    </h1>
+    <span class="pill" id="pill"></span>
+    <button class="go" id="open" type="button">Open your letter ♡</button>
+  </section>
+  <section class="stage" aria-label="Portrait">
+    <div class="pic" id="pic"></div>
+    <div class="rib" id="dear"></div>
+    <div class="stk ap" aria-hidden="true">A+</div>
+    <div class="stk star" aria-hidden="true"></div>
+    <div class="stk pen" aria-hidden="true">✏️</div>
+    <div class="stk bk" aria-hidden="true">📚</div>
+    <svg class="stk smile" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" fill="#fff" stroke="#1d1a3b" stroke-width="4"/><circle cx="21" cy="25" r="3.5" fill="#1d1a3b"/><circle cx="39" cy="25" r="3.5" fill="#1d1a3b"/><path d="M17 36q13 14 26 0" fill="none" stroke="#1d1a3b" stroke-width="4" stroke-linecap="round"/></svg>
+  </section>
+</main>
+
+<div id="modal" hidden role="dialog" aria-modal="true" aria-label="Your letter">
+  <button class="x" id="close" type="button" aria-label="Close">×</button>
+  <div class="book" id="book">
+    <div class="page" id="letter"></div>
+    <div class="cover">
+      <div class="face front" id="coverFront">Good<br>Luck!</div>
+      <div class="face back" id="coverBack"><div><b>You’ve</b>got this.<br>Every page you studied<br>is on your side.</div></div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

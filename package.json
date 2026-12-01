@@ -1,0 +1,9 @@
+{
+  "name": "good-luck-exam-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Good Luck front page with a private unique-link edit portal and local src/images storage.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
